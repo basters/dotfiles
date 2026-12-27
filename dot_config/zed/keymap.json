@@ -1,0 +1,16 @@
+[
+  {
+    "context": "Editor && mode == full",
+    "bindings": {
+      "alt-up": "editor::SelectLargerSyntaxNode",
+      "alt-down": "editor::SelectSmallerSyntaxNode",
+      "shift-f6": "editor::Rename"
+    }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-s": "workspace::SaveAll"
+    }
+  }
+]

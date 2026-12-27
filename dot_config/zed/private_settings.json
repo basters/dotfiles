@@ -1,0 +1,201 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "auto_install_extensions": {
+    "angular": true,
+    "dockerfile": true,
+    "env": true,
+    "git-firefly": true,
+    "html": true
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "inline_assistant_model": {
+      "provider": "zed.dev",
+      "model": "claude-3-5-sonnet-latest"
+    },
+    "default_model": {
+      "provider": "anthropic",
+      "model": "claude-3-5-sonnet-latest"
+    },
+  },
+  "telemetry": {
+    "metrics": false
+  },
+  "ui_font_size": 14,
+  "buffer_font_family": "Menlo",
+  "buffer_font_size": 12,
+  "buffer_font_weight": 400,
+  "buffer_line_height": {
+    "custom": 1.17
+  },
+  "semantic_tokens": "combined",
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {
+        "token_type": "function",
+        "token_modifiers": [
+          "definition"
+        ],
+        "style": [
+          "function.definition.explicit",
+          "function"
+        ]
+      },
+      {
+        "token_type": "method",
+        "token_modifiers": [
+          "definition"
+        ],
+        "style": [
+          "function.definition.explicit",
+          "function.method",
+          "function"
+        ]
+      },
+      {
+        "token_type": "parameter",
+        "token_modifiers": [
+          "definition"
+        ],
+        "style": [
+          "parameter.definition",
+          "variable.parameter",
+          "variable"
+        ]
+      },
+      {
+        "token_type": "type",
+        "token_modifiers": [
+          "defaultLibrary"
+        ],
+        "style": [
+          "type.builtin",
+          "type"
+        ]
+      },
+      {
+        "token_type": "function",
+        "token_modifiers": [
+          "defaultLibrary"
+        ],
+        "style": [
+          "function.builtin",
+          "function"
+        ]
+      },
+      {
+        "token_type": "variable",
+        "token_modifiers": [
+          "readonly",
+          "defaultLibrary"
+        ],
+        "style": [
+          "constant.builtin",
+          "constant"
+        ]
+      },
+      {
+        "token_type": "variable",
+        "token_modifiers": [
+          "local"
+        ],
+        "style": [
+          "variable.local",
+          "variable"
+        ]
+      },
+      {
+        "token_type": "interface",
+        "style": [
+          "type.interface",
+          "type"
+        ]
+      },
+      {
+        "token_type": "class",
+        "style": [
+          "type.class",
+          "type"
+        ]
+      },
+      {
+        "token_type": "parameter",
+        "style": [
+          "variable.parameter",
+          "variable"
+        ]
+      },
+      {
+        "token_type": "enumMember",
+        "style": [
+          "variant",
+          "constant"
+        ]
+      },
+      {
+        "token_type": "method",
+        "style": [
+          "function.method",
+          "function"
+        ]
+      },
+      {
+        "token_type": "decorator",
+        "style": [
+          "function.decorator",
+          "attribute"
+        ]
+      },
+      {
+        "token_type": "property",
+        "style": [
+          "property.static",
+          "property"
+        ],
+        "token_modifiers": [
+          "static"
+        ]
+      },
+      {
+        "token_type": "variable",
+        "style": [
+          "variable.static",
+          "variable"
+        ],
+        "token_modifiers": [
+          "static"
+        ]
+      },
+      {
+        "token_type": "function",
+        "style": [
+          "function.definition",
+          "function"
+        ],
+        "token_modifiers": [
+          "declaration"
+        ]
+      }
+    ]
+  },
+  "theme": "gitCock JS + TS + Go"
+}
