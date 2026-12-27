@@ -5,8 +5,10 @@ brew "chezmoi"
 brew "git-delta"
 
 # Terminal
-cask "ghostty"
 brew "fish"
+cask "font-jetbrains-mono"
+cask "rex-app"
+cask "warp"
 
 # Development tools
 brew "mise"

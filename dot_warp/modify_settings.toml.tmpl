@@ -1,0 +1,18 @@
+#!/bin/sh
+# Preserve the other preferences written by Warp.
+awk -v shortcut={{ .rex.global_key | replace "+" "-" | shellQuote }} '
+BEGIN {
+    window = "[global_hotkey.dedicated_window]"
+    settings = "[global_hotkey.dedicated_window.settings]"
+    binding = "keybinding = \"" shortcut "\""
+}
+/^\[/ { section = $0 }
+section == window && /^enabled[[:space:]]*=/ { next }
+section == settings && /^keybinding[[:space:]]*=/ { next }
+{ print }
+$0 == window { print "enabled = true"; found_window = 1 }
+$0 == settings { print binding; found_settings = 1 }
+END {
+    if (!found_window) print window "\nenabled = true"
+    if (!found_settings) print settings "\n" binding
+}'

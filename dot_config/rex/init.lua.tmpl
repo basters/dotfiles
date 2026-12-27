@@ -1,0 +1,11 @@
+-- Managed by chezmoi. Key syntax follows Rex, e.g. alt+space.
+rex.bind({{ .rex.global_key | toJson }}, {{ .rex.global_action | toJson }})
+
+-- iTerm2 navigation
+{{ range $key, $send := .rex.navigation -}}
+rex.bind({{ $key | toJson }}, "pane.send_key", { key = {{ $send | toJson }} })
+{{ end }}
+-- Additional shortcuts
+{{ range $key, $action := .rex.bindings -}}
+rex.bind({{ $key | toJson }}, {{ $action | toJson }})
+{{ end -}}
