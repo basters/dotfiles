@@ -1,16 +1,28 @@
 # macOS dotfiles
 
-Install Homebrew and chezmoi. From the chezmoi source directory run
-`brew bundle install --file=dot_Brewfile` before applying the templates.
+## Set up a Mac
 
-Merge these tables into `~/.config/chezmoi/chezmoi.toml`. Keep your Git
-identity and machine-specific choices in that local file.
+With Homebrew installed, run the following commands. Use a GitHub account
+that can read the repository. During initialization, enter your Git name
+and email. They stay in the local chezmoi configuration.
+
+```sh
+brew install chezmoi
+chezmoi init https://github.com/basters/dotfiles.git
+brew bundle install --file="$(chezmoi source-path)/dot_Brewfile"
+chezmoi diff
+chezmoi apply
+```
+
+If the source is already cloned, run `chezmoi init` without the URL.
+The template keeps existing local settings on subsequent runs.
+
+## Optional local overrides
+
+Edit `~/.config/chezmoi/chezmoi.toml` to override only the values you need.
+The following example shows the defaults.
 
 ```toml
-[data.git]
-name = "Your Name"
-email = "you@example.org"
-
 [data.terminal]
 shell = ""
 global_key = "alt+space"

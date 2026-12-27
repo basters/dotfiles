@@ -1,0 +1,8 @@
+{{- $config := dict -}}
+{{- if stat .chezmoi.configFile -}}
+{{-   $config = include .chezmoi.configFile | fromToml -}}
+{{- end -}}
+{{- $name := promptStringOnce . "git.name" "Git name" -}}
+{{- $email := promptStringOnce . "git.email" "Git email" -}}
+{{- $git := dict "name" $name "email" $email -}}
+{{- mergeOverwrite $config (dict "data" (dict "git" $git)) | toToml -}}
