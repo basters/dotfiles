@@ -83,3 +83,13 @@ After applying the files, run `mise install node go python pnpm` from your
 home directory. Open a new Fish session to activate the tools. The global
 versions are in `dot_config/mise/config.toml`. Project configs can override
 them. Check the effective sources with `mise ls --current`.
+
+### Existing asdf installs
+
+If asdf still uses a global `~/.tool-versions`, run
+`mise trust --ignore "$HOME/.tool-versions"` once on that Mac. This keeps
+the asdf versions available and lets mise use `~/.config/mise/config.toml`.
+Mise records the ignore at the home directory level, so it also skips
+other project configs directly in `$HOME`. Nested project directories
+still resolve their own versions. Verify with `mise config ls` and
+`mise ls --current` in your home directory and in a project.
