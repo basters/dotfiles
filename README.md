@@ -64,3 +64,10 @@ is a separate floating window.
 Use `client.visibility.toggle` for the workspace with tabs or
 `client.quick_terminal.toggle` for the single floating tab. Pin, size and
 auto-hide only affect the floating tab. Navigation sends keys to the shell.
+
+## Development tools
+
+After applying the files, run `mise install node go python pnpm` from your
+home directory. Open a new Fish session to activate the tools. The global
+versions are in `dot_config/mise/config.toml`. Project configs can override
+them. Check the effective sources with `mise ls --current`.

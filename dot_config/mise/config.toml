@@ -1,0 +1,5 @@
+[tools]
+node = "24"
+go = "latest"
+python = "3"
+pnpm = "10"
