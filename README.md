@@ -84,12 +84,17 @@ home directory. Open a new Fish session to activate the tools. The global
 versions are in `dot_config/mise/config.toml`. Project configs can override
 them. Check the effective sources with `mise ls --current`.
 
-### Existing asdf installs
+### Project versions and optional Ruby
 
-If asdf still uses a global `~/.tool-versions`, run
-`mise trust --ignore "$HOME/.tool-versions"` once on that Mac. This keeps
-the asdf versions available and lets mise use `~/.config/mise/config.toml`.
-Mise records the ignore at the home directory level, so it also skips
-other project configs directly in `$HOME`. Nested project directories
-still resolve their own versions. Verify with `mise config ls` and
-`mise ls --current` in your home directory and in a project.
+Fish loads mise automatically. If you also use Zsh, add
+`eval "$(mise activate zsh)"` to your local `~/.zshrc` after Homebrew
+is on PATH. This repository does not manage that file.
+
+Keep Ruby out of the global tool list. In a project with an existing
+`.tool-versions` or `mise.toml`, check `mise ls --current` and run
+`mise install ruby` to install the requested Ruby version. Use
+`mise install node` for projects pinned to an older Node release.
+Neither command changes the project configuration.
+
+For a one-off Ruby command, use `mise exec ruby@latest -- ruby -v`.
+This installs Ruby if needed without adding it to the global config.
