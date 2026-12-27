@@ -11,18 +11,24 @@ identity and machine-specific choices in that local file.
 name = "Your Name"
 email = "you@example.org"
 
-[data.rex]
-shell = "" # auto-detect fish
+[data.terminal]
+shell = ""
 global_key = "alt+space"
-global_action = "client.quick_terminal.toggle"
 font_name = "JetBrains Mono"
 font_size = 13
 appearance = "light"
-sidebar = "left"
 pin = "top"
 height = 70
 width = 100
 auto_hide = true
+
+[data.warp]
+vertical_tabs = true
+ai_enabled = false
+
+[data.rex]
+global_action = "client.quick_terminal.toggle"
+sidebar = "left"
 
 [data.rex.navigation]
 "alt+left" = "ctrl+a"
@@ -38,7 +44,11 @@ Run `chezmoi diff` and `chezmoi apply`. The shortcut template writes
 `~/.config/rex/init.lua`. Use Rex key names such as `alt+space` and
 [Mac actions](https://www.superlogical.com/rex/docs/reference/mac-actions).
 Warp and Rex share the global shortcut. Quit one before opening the other.
-The Warp modifier converts alt+space to alt-space and keeps other settings.
+Shared defaults live in `.chezmoidata.toml`. Override individual fields in
+the local config. Warp merges the preferences in `.chezmoitemplates/warp`
+into settings.toml, preserving other values including execution profiles.
+The TOML serializer rewrites formatting and drops comments. The AI switch
+controls the master setting. Individual suggestions remain disabled.
 
 After changing bindings, run `rex config check` and, with Rex running,
 `rex config reload` and `rex keymap`. Shortcuts recorded in the GUI take

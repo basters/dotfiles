@@ -1,0 +1,26 @@
+[terminal]
+shell = ""
+global_key = "alt+space"
+font_name = "JetBrains Mono"
+font_size = 13
+appearance = "light"
+pin = "top"
+height = 70
+width = 100
+auto_hide = true
+
+[warp]
+vertical_tabs = true
+ai_enabled = false
+
+[rex]
+global_action = "client.quick_terminal.toggle"
+sidebar = "left"
+
+[rex.navigation]
+"alt+left" = "ctrl+a"
+"alt+right" = "ctrl+e"
+"cmd+left" = "alt+b"
+"cmd+right" = "alt+f"
+
+[rex.bindings]

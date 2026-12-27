@@ -1,0 +1,100 @@
+{{- with .terminal.shell | default (lookPath "fish") }}
+[session]
+startup_shell_override = {{ . | toJson }}
+new_session_shell_override = { custom = {{ . | toJson }} }
+{{- end }}
+
+[appearance.themes]
+theme = {{ .terminal.appearance | toJson }}
+
+[appearance.vertical_tabs]
+enabled = {{ .warp.vertical_tabs }}
+
+[terminal]
+show_terminal_zero_state_block = false
+
+[terminal.input]
+honor_ps1 = true
+enable_slash_commands_in_terminal = false
+at_context_menu_in_terminal_mode = false
+enable_ai_command_search_hash_trigger = false
+
+[general]
+default_session_mode = "terminal"
+snackbar_enabled = false
+show_changelog_after_update = false
+
+[agents]
+cloud_conversation_storage_enabled = false
+
+[agents.warp_agent]
+is_any_ai_enabled = {{ .warp.ai_enabled }}
+
+[agents.warp_agent.active_ai]
+enabled = false
+code_suggestions_enabled = false
+intelligent_autosuggestions_enabled = false
+agent_mode_query_suggestions_enabled = false
+git_operations_autogen_enabled = false
+rule_suggestions_enabled = false
+shared_block_title_generation_enabled = false
+
+[agents.warp_agent.input]
+ai_auto_detection_enabled = false
+nld_in_terminal_enabled = false
+show_model_selectors_in_prompt = false
+show_agent_tips = false
+
+[agents.warp_agent.other]
+show_agent_notifications = false
+show_conversation_history = false
+should_show_oz_updates_in_zero_state = false
+should_render_use_agent_toolbar_for_user_commands = false
+agent_attribution_enabled = false
+
+[agents.third_party]
+should_render_cli_agent_toolbar = false
+auto_toggle_composer = false
+
+[agents.voice]
+voice_input_enabled = false
+
+[account]
+is_settings_sync_enabled = false
+
+[privacy]
+telemetry_enabled = false
+crash_reporting_enabled = false
+
+[code.editor]
+show_code_review_button = false
+show_project_explorer = false
+show_global_search = false
+
+[code.indexing]
+agent_mode_codebase_context = false
+agent_mode_codebase_context_auto_indexing = false
+
+[warp_drive]
+enabled = false
+
+[notifications.preferences]
+mode = "disabled"
+is_agent_task_completed_enabled = false
+is_needs_attention_enabled = false
+play_notification_sound = false
+
+[global_hotkey.dedicated_window]
+enabled = true
+
+[global_hotkey.dedicated_window.settings]
+active_pin_position = {{ .terminal.pin | toJson }}
+hide_window_when_unfocused = {{ .terminal.auto_hide }}
+keybinding = {{ .terminal.global_key | replace "+" "-" | toJson }}
+
+[global_hotkey.dedicated_window.settings.pin_position_to_size_percentages]
+{{ .terminal.pin | toJson }} = { height = {{ .terminal.height }}, width = {{ .terminal.width }} }
+
+[appearance.text]
+font_name = {{ .terminal.font_name | toJson }}
+font_size = {{ .terminal.font_size }}

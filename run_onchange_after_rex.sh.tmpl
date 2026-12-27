@@ -1,7 +1,7 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/bin/sh
 set -eu
-{{- $shell := .rex.shell | default (lookPath "fish") }}
+{{- $shell := .terminal.shell | default (lookPath "fish") }}
 {{- if not $shell }}{{ fail "Install fish or set rex.shell" }}{{ end }}
 shell={{ $shell | shellQuote }}
 test -x "$shell" || { echo "Missing shell: $shell" >&2; exit 1; }
@@ -10,14 +10,14 @@ pref() { defaults write com.superlogical.rex "Workspace.$1" "$2" "$3"; }
 pref tabStyle -string vertical
 pref sidebarPosition -string {{ .rex.sidebar | shellQuote }}
 pref sidebarCollapsed -bool false
-pref appearance -string {{ .rex.appearance | shellQuote }}
+pref appearance -string {{ .terminal.appearance | shellQuote }}
 pref terminalStartupCommand -string "$shell"
-pref terminalFontName -string {{ .rex.font_name | shellQuote }}
-pref terminalFontPointSize -float {{ .rex.font_size | toString | shellQuote }}
-pref quickTerminalPin -string {{ .rex.pin | shellQuote }}
-pref quickTerminalPinHeightPercent -int {{ .rex.height | toString | shellQuote }}
-pref quickTerminalPinWidthPercent -int {{ .rex.width | toString | shellQuote }}
-pref quickTerminalHidesOnFocusLoss -bool {{ .rex.auto_hide | toString | shellQuote }}
+pref terminalFontName -string {{ .terminal.font_name | shellQuote }}
+pref terminalFontPointSize -float {{ .terminal.font_size | toString | shellQuote }}
+pref quickTerminalPin -string {{ .terminal.pin | shellQuote }}
+pref quickTerminalPinHeightPercent -int {{ .terminal.height | toString | shellQuote }}
+pref quickTerminalPinWidthPercent -int {{ .terminal.width | toString | shellQuote }}
+pref quickTerminalHidesOnFocusLoss -bool {{ .terminal.auto_hide | toString | shellQuote }}
 if pgrep -x Rex >/dev/null; then
     echo "Restart Rex to pick up macOS preferences."
 fi

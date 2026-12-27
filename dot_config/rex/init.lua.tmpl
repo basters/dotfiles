@@ -1,5 +1,5 @@
 -- Managed by chezmoi. Key syntax follows Rex, e.g. alt+space.
-rex.bind({{ .rex.global_key | toJson }}, {{ .rex.global_action | toJson }})
+rex.bind({{ .terminal.global_key | toJson }}, {{ .rex.global_action | toJson }})
 
 -- iTerm2 navigation
 {{ range $key, $send := .rex.navigation -}}

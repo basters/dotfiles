@@ -1,0 +1,4 @@
+# chezmoi:modify-template
+{{- $current := fromToml .chezmoi.stdin -}}
+{{- $managed := includeTemplate "warp" . | fromToml -}}
+{{- mergeOverwrite $current $managed | toToml -}}
