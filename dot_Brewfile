@@ -13,3 +13,7 @@ cask "warp"
 # Development tools
 brew "mise"
 brew "ripgrep"
+
+# Editors
+# Keep an existing standalone install, but manage Homebrew installs on subsequent runs.
+cask "zed" unless File.directory?("/Applications/Zed.app") && !File.directory?("#{HOMEBREW_PREFIX}/Caskroom/zed")
