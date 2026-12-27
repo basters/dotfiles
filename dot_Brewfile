@@ -12,3 +12,4 @@ cask "warp"
 
 # Development tools
 brew "mise"
+brew "ripgrep"
