@@ -17,3 +17,10 @@ brew "ripgrep"
 # Editors
 # Keep an existing standalone install, but manage Homebrew installs on subsequent runs.
 cask "zed" unless File.directory?("/Applications/Zed.app") && !File.directory?("#{HOMEBREW_PREFIX}/Caskroom/zed")
+
+# AI development
+cask "codex"
+# Keep the existing npm installation when it owns the claude executable.
+cask "claude-code" unless File.symlink?("#{HOMEBREW_PREFIX}/bin/claude") &&
+                          File.readlink("#{HOMEBREW_PREFIX}/bin/claude").include?("@anthropic-ai/claude-code/")
+cask "antigravity-cli"
